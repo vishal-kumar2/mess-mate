@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --font-serif: 'Lora', Georgia, serif;
+  --font-sans:  'DM Sans', system-ui, sans-serif;
+  --accent:        #2D6A4F;
+  --accent-dark:   #1B4332;
+  --accent-light:  #D8F3DC;
+  --accent2:       #F4A261;
+  --accent2-light: #FEF3E9;
+  --red:           #D62828;
+  --red-light:     #FFE8E8;
+  --purple:        #6B48FF;
+  --purple-light:  #EDE9FF;
+  --ink:   #1A1A18;
+  --ink2:  #3D3D38;
+  --ink3:  #9A9A94;
+  --bg:    #F7F5F0;
+  --white: #FFFFFF;
+  --border: #E5E3DC;
+  --shadow: 0 2px 12px rgba(0,0,0,.07);
+  --shadow-md: 0 4px 24px rgba(0,0,0,.10);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --sidebar: 248px;
+  --bottom-nav: 68px;
+}
+
+html, body, #root { height: 100%; }
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+input, select, textarea, button { font-family: var(--font-sans); }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent) !important; }
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+
+/* Overlays */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.5);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000; padding: 16px;
+  animation: fadeIn .15s ease;
+}
+.modal-box {
+  background: #fff; border-radius: var(--radius);
+  padding: 28px; width: 100%; max-width: 480px;
+  max-height: 92vh; overflow-y: auto;
+  box-shadow: 0 24px 64px rgba(0,0,0,.18);
+  animation: slideUp .2s ease;
+}
+@media (max-width: 480px) {
+  .modal-overlay { align-items: flex-end; padding: 0; }
+  .modal-box { border-radius: var(--radius) var(--radius) 0 0; max-height: 90vh; padding: 24px 20px; }
+}
+
+/* Toast */
+.toast {
+  position: fixed; bottom: calc(var(--bottom-nav) + 12px); left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink); color: #fff;
+  padding: 12px 20px; border-radius: 24px;
+  font-size: 14px; font-weight: 500;
+  box-shadow: 0 8px 24px rgba(0,0,0,.2);
+  z-index: 2000; white-space: nowrap;
+  animation: toastIn .2s ease;
+}
+.toast.success { background: var(--accent); }
+.toast.error   { background: var(--red); }
+@media (min-width: 769px) {
+  .toast { bottom: 28px; }
+}
+
+@keyframes fadeIn   { from { opacity: 0 } to { opacity: 1 } }
+@keyframes slideUp  { from { transform: translateY(16px); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes toastIn  { from { transform: translateX(-50%) translateY(10px); opacity: 0 } to { transform: translateX(-50%); opacity: 1 } }
+@keyframes spin     { to { transform: rotate(360deg) } }
+@keyframes fadeSlideIn { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+
+/* Mobile sidebar override */
+@media (max-width: 768px) {
+  :root { --sidebar: 0px; }
+}
+
+/* Login page — hide left panel on mobile */
+@media (max-width: 768px) {
+  [data-left-panel] { display: none !important; }
+}
+
+/* Login — show mobile logo only on small screens */
+@media (max-width: 768px) {
+  [data-mobile-logo] { display: flex !important; }
+}
