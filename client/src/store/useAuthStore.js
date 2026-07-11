@@ -1,30 +1,23 @@
 import { create } from 'zustand'
 
-const storedUser  = JSON.parse(localStorage.getItem('mm_user') || 'null')
-const storedToken = localStorage.getItem('mm_token') || null
-
 export const useAuthStore = create((set) => ({
-  user:      storedUser,
-  token:     storedToken,
-  isLoggedIn: !!storedToken,
+  user: null,
+  isLoggedIn: false,
+  // true until we've checked Supabase for an existing session on load —
+  // ProtectedRoute waits on this so it doesn't redirect to /login before
+  // we've had a chance to find a valid session.
+  isHydrating: true,
 
-  setAuth: ({ user, token }) => {
-    localStorage.setItem('mm_token', token)
-    localStorage.setItem('mm_user', JSON.stringify(user))
-    set({ user, token, isLoggedIn: true })
-  },
+  setUser: (user) => set({ user, isLoggedIn: !!user }),
 
   // Call this after profile/hostel updates to keep local state in sync
-  updateUser: (user) => {
-    localStorage.setItem('mm_user', JSON.stringify(user))
-    set({ user })
-  },
+  updateUser: (user) => set({ user }),
 
-  logout: () => {
-    localStorage.removeItem('mm_token')
-    localStorage.removeItem('mm_user')
+  setHydrated: () => set({ isHydrating: false }),
+
+  clear: () => {
     localStorage.removeItem('mm_read_notifs')
-    set({ user: null, token: null, isLoggedIn: false })
+    set({ user: null, isLoggedIn: false })
   },
 }))
 

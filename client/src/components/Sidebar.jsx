@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { useAuthStore } from '../store/useAuthStore'
-import { logout as apiLogout } from '../api/auth'
+import { supabase } from '../lib/supabaseClient'
 import NotificationBell from './NotificationBell'
 import ProfileModal from './ProfileModal'
 import useIsMobile from '../hooks/useIsMobile'
@@ -51,7 +51,7 @@ const ROLE_LABEL = { ADMIN:'Administrator', SECRETARY:'Mess Secretary', STUDENT:
 export default function Sidebar() {
   const navigate   = useNavigate()
   const location   = useLocation()
-  const { user, logout } = useAuthStore()
+  const { user, clear } = useAuthStore()
   const isMobile   = useIsMobile()
   const [showProfile, setShowProfile] = useState(false)
 
@@ -61,8 +61,9 @@ export default function Sidebar() {
   const initials  = user?.name?.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'U'
 
   const handleLogout = async () => {
-    try { await apiLogout() } catch {}
-    logout(); navigate('/login')
+    await supabase.auth.signOut() // AuthProvider's SIGNED_OUT listener also calls clear(),
+    clear()                       // but we call it directly too for an instant UI update
+    navigate('/login')
   }
 
   if (isMobile) {

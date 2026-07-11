@@ -29,7 +29,8 @@ import EmergencyContactsManagerPage from './pages/EmergencyContactsManagerPage'
 import AttendanceChartPage          from './pages/AttendanceChartPage'
 
 function RoleRedirect() {
-  const { user, isLoggedIn } = useAuthStore()
+  const { user, isLoggedIn, isHydrating } = useAuthStore()
+  if (isHydrating) return null
   if (!isLoggedIn) return <Navigate to="/login" replace />
   if (user?.role === 'ADMIN')     return <Navigate to="/admin" replace />
   if (user?.role === 'SECRETARY') return <Navigate to="/secretary" replace />

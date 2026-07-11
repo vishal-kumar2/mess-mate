@@ -13,12 +13,11 @@
   "description": "",
   "dependencies": {
     "@prisma/client": "^6.19.0",
-    "bcrypt": "^6.0.0",
+    "@supabase/supabase-js": "^2.45.4",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "express-async-handler": "^1.2.0",
-    "jsonwebtoken": "^9.0.3",
     "prisma": "^6.19.0",
     "zod": "^4.4.3"
   },

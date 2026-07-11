@@ -14,13 +14,13 @@ enum Role {
 }
 
 model User {
-  id            Int      @id @default(autoincrement())
-  name          String
-  email         String   @unique
-  password_hash String
-  role          Role     @default(STUDENT)
-  hostel_id     Int?
-  created_at    DateTime @default(now())
+  id          Int      @id @default(autoincrement())
+  supabase_id String   @unique
+  name        String
+  email       String   @unique
+  role        Role     @default(STUDENT)
+  hostel_id   Int?
+  created_at  DateTime @default(now())
 
   hostel               Hostel?            @relation("HostelUsers", fields: [hostel_id], references: [id])
   createdMenus         Menu[]             @relation("MenuCreator")

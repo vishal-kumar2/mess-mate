@@ -1,6 +1,6 @@
 import prisma from "../config/db.js";
 
-// Get today's date at midnight UTC (for consistent date comparison)
+// Get today's date at midnight UTC 
 const todayDate = () => {
   const d = new Date();
   d.setUTCHours(0, 0, 0, 0);
